@@ -34,7 +34,7 @@ class SymbolRendererCanvas implements SymbolRendererBuilder {
   Widget build(BuildContext context,
       {Color? color, required Size size, bool enabled = true}) {
     if (color != null && !enabled) {
-      color = color.withOpacity(0.26);
+      color = color.withValues(alpha: 0.26);
     }
 
     return new SizedBox.fromSize(
@@ -101,7 +101,7 @@ class _SymbolCustomPaint extends CustomPainter {
     final commonColor = color == null
         ? null
         : new common.Color(
-            r: color!.red, g: color!.green, b: color!.blue, a: color!.alpha);
+            r: color!.r.round(), g: color!.g.round(), b: color!.b.round(), a: color!.a.round());
     symbolRenderer.paint(
         new ChartCanvas(canvas, GraphicsFactory(context)), bounds,
         fillColor: commonColor,

@@ -23,6 +23,6 @@ class ColorUtil {
 
   static common.Color fromDartColor(ui.Color color) {
     return common.Color(
-        r: color.red, g: color.green, b: color.blue, a: color.alpha);
+        r: color.r.round(), g: color.g.round(), b: color.b.round(), a: color.a.round());
   }
 }

@@ -132,7 +132,7 @@ class SimpleLegendEntryLayout implements LegendEntryLayout {
     if (isHidden) {
       // Use a default color for hidden legend entries if none is provided.
       color ??= Theme.of(context).textTheme.bodyMedium!.color;
-      color = color!.withOpacity(0.26);
+      color = color!.withValues(alpha: 0.26);
     }
 
     return new TextStyle(

@@ -14,6 +14,7 @@
 // limitations under the License.
 
 import 'dart:ui' show TextAlign, TextDirection;
+import 'package:flutter/widgets.dart' show TextScaler;
 import 'package:charts_common/common.dart' as common
     show
         MaxWidthStrategy,
@@ -163,7 +164,7 @@ class TextElement implements common.TextElement {
           : null;
 
     if (textScaleFactor != null) {
-      _textPainter.textScaleFactor = textScaleFactor!;
+      _textPainter.textScaler = TextScaler.linear(textScaleFactor!);
     }
 
     _textPainter.layout(maxWidth: maxWidth?.toDouble() ?? double.infinity);
